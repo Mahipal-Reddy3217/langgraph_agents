@@ -150,3 +150,20 @@ cython_debug/
 # Microsoft Office temporary files
 ~$*
 ~*.tmp
+
+# Research Papers and Documents
+*.docx
+*.doc
+*.pdf
+final_report.md
+Codebase_for_Printing.docx
+Codebase_Compact.docx
+
+# Application Data / History
+history/
+downloads/
+
+# Utility Scripts
+generate_ieee_paper.py
+create_doc.py
+create_compact_doc.py
