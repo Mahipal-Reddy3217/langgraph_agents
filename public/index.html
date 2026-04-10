@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Nexus — Autonomous Research Platform</title>
+    <meta name="description" content="Multi-agent autonomous research report generation powered by LangChain and LangGraph.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@9.4.3/dist/mermaid.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+
+        <!-- ───── Sidebar ───── -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar__brand">
+                <div class="brand-mark">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <rect width="20" height="20" rx="5" fill="#5046e5"/>
+                        <path d="M6 10L9 13L14 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="brand-name">Agent Nexus</span>
+            </div>
+
+            <div class="sidebar__section">
+                <div class="section-label">History</div>
+                <ul class="history" id="historyList">
+                    <li class="history__empty">No reports yet</li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- ───── Center: Workspace ───── -->
+        <main class="workspace" id="workspace">
+
+            <!-- Header Bar -->
+            <header class="ws-header">
+                <div class="ws-header__left">
+                    <h1 class="ws-title">Research Engine</h1>
+                    <p class="ws-subtitle">LangChain · LangGraph · Ollama</p>
+                </div>
+                <span class="pill pill--idle" id="statusPill">Idle</span>
+            </header>
+
+            <!-- Input Card -->
+            <div class="card input-card">
+                <input
+                    type="text"
+                    id="topicInput"
+                    class="input-card__field"
+                    placeholder="What would you like to research?"
+                    autocomplete="off"
+                />
+                <div class="input-card__controls">
+                    <div class="control-group">
+                        <div class="control">
+                            <label class="control__label">Model</label>
+                            <select id="modelSelect" class="control__select">
+                                <option>Loading…</option>
+                            </select>
+                        </div>
+                        <div class="control">
+                            <label class="control__label">Pages</label>
+                            <div class="page-range">
+                                <input type="number" id="pageMin" value="5" min="3" max="250" class="control__input" />
+                                <span class="page-range__sep">–</span>
+                                <input type="number" id="pageMax" value="10" min="3" max="250" class="control__input" />
+                            </div>
+                        </div>
+                    </div>
+                    <button id="startBtn" class="btn btn--primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        Run
+                    </button>
+                </div>
+            </div>
+
+            <!-- Agent Board -->
+            <section class="board-section">
+                <div class="board-section__header">
+                    <h2 class="board-section__title">Agent Activity</h2>
+                    <span class="live-dot hidden" id="pulseIndicator"></span>
+                </div>
+                <div class="board" id="agentBoard">
+                    <div class="board__empty">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        <p>Agent tiles will appear here when you start a run.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ───── Right: Report Viewer ───── -->
+        <aside class="viewer" id="viewer">
+            <header class="viewer__header">
+                <h2 class="viewer__title">Report</h2>
+                <div class="viewer__actions">
+                    <button id="downloadPdfBtn" class="btn btn--outline btn--sm hidden">PDF</button>
+                    <button id="downloadWordBtn" class="btn btn--outline btn--sm hidden">DOCX</button>
+                </div>
+            </header>
+            <div class="viewer__body" id="reportContent">
+                <div class="viewer__empty">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    <p>Your compiled report will appear here once the pipeline completes.</p>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
